@@ -1,0 +1,25 @@
+Port occupé:                lsof -i :<port>
+
+Processus:                  ps aux
+Tuer processus:             kill -9 <PID>
+
+Firewall - Autoriser port:  sudo ufw allow <port>
+
+Process utilisant le port:  sudo netstat -tulnp | grep <port>
+
+Client - Réponse Serveur:   curl -v http://192.168.0.92:9000/ws
+
+
+        WebSocket
+
+Installer wscat:    npm install -g wscat
+(wscat: utilitaire pour tester Websocket API)
+(npm: gestionnaire de paquets pour JavaScript)
+
+Client - Réponse Serveur:   wscat -c ws://192.168.0.92:9000/ws
+
+        Beep
+sudo apt install Beep
+sudo modprobe pcspkr
+pour rendre permanent:
+        echo "pcspkr" | sudo tee /etc/modules-load.d/pcspkr.conf

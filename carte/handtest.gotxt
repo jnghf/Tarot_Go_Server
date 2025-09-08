@@ -1,0 +1,103 @@
+package carte
+
+import (
+	"log"
+	"regexp"
+	"strings"
+
+	"Tarot/Server/common"
+)
+
+type Data_test struct {
+	Hand    [4]string //[4]
+	Chien   string
+	Donneur int
+	Preneur int
+	Ench    int
+	Manu    bool
+}
+
+var Hand_test = [5]Data_test{{Hand: [4]string{
+	"1A 16A 19A 7C VC 1R 5R 7R VR CR 1P 3P 8P 9P 1T 3T 9T DT",
+	"EXC 4A 6A 8A 15A 20A 1C 2C 3C 4C 5C 10C DC DR 4P RP 5T CT",
+	"2A 3A 7A 10A 12A 14A 21A 2R 3R 4R 8R 9R 5P CP 2T 4T 6T VT",
+	"9A 11A 13A 17A 18A 8C 9C CC 6R 10R RR 2P 6P 7P VP DP 7T 8T"},
+	Chien:   "10T  10P  6C  RT  RC  5A",
+	Donneur: 1, Preneur: 2, Ench: 1, Manu: false},
+
+	{Hand: [4]string{
+		"8A 10A 12A 13A 15A 16A 17A 21A 6C VC RC 1R 3R 9R CR 8P 2T 5T ",
+		"4A 5A 7A 14A 3C 4C 5C 9C CC VR 3P 5P 6P 10P DP 4T 6T 9T",
+		" EXC 6A 11A 19A 8C 10C DC 4R 6R 7R 8R DR RR 1P VP RP 3T DT",
+		"2A 3A 9A 1C 2C 2R 5R 2P 4P 7P 9P CP 1T 7T 10T VT CT RT  "},
+		Chien:   "20A 18A 8T 10R 1A 7C   ",
+		Donneur: 1, Preneur: 2, Ench: 1, Manu: false},
+
+	{Hand: [4]string{ // Chasse Petit p46
+		"5A 11A 14A 17A 1R 2R VR CR DR RR 1P 2P 3P VP CP 1T VT CT ",
+		"EXC 1A 6A 18A 20A 2C CC DC 3R 4R 5R 6R 2T 3T 4T 5T DT RT",
+		" 2A 3A 4A 7A 8A 9A 12A 13A 15A 16A 19A 21A 1C 4C 5C 6C 8C 10C",
+		"10A 3C 7C 9C VC RC 7R 4P 5P 6P 7P 8P DP RP 6T 7T 8T 9T  "},
+		Chien:   "8R 9R 10R 9P 10P 10T",
+		Donneur: 1, Preneur: 2, Ench: 1, Manu: false},
+
+	{Hand: [4]string{ // Essai Ecart 01
+		"2A 4A 15A 16A 20A RC CC 4C 3C 2C 1C 8R 7R 6R 1R DP CP 2T ",
+		"5A 6A 7A VC 5C RR CR 10R 9R VP 10P 9P 8P RT DT 10T 9T 4T",
+		"EXC 1A 11A 14A 17A 18A 19A DC 10C 9C 8C VR RP 1P 2P 6T 5T 1T",
+		"8A 9A 10A 13A 21A 5R 4R 3R 2R 7P 6P 5P 4P 3P CT VT 8T 3T"},
+		Chien:   "3A 12A 7C 6C DR 7T ",
+		Donneur: 1, Preneur: 2, Ench: 3, Manu: true},
+
+	{Hand: [4]string{ // Essai Ecart 01
+		"2A 4A 9A 10A 15A 16A 20A RC CC 4C 3C 2C 1C 8R 7R 6R 1R DP",
+		"5A 6A 7A 13A 21A VC 5C RR CR 10R 9R VP 10P 9P 8P RT DT 10T",
+		"1A 8A 11A 14A 17A 18A 19A DC 10C 9C 8C VR RP 1P 2P 6T 5T 1T",
+		"EXC 5R 4R 3R 2R 7P 6P 5P 4P 3P CP CT VT 8T 2T 3T 4T 9T"},
+		Chien:   "3A 12A 7C 6C DR 7T ",
+		Donneur: 2, Preneur: 3, Ench: 3, Manu: true},
+}
+
+const JEU_TEST = 3 // choix du jeu de test prédéfini
+
+func Lect_jeu_test(client *common.Client, paquet common.Paquet) {
+	space := regexp.MustCompile(`\s+`)
+	for cl, _ := range client.Groupe.Joueurs {
+		cl.Hand = nil
+		// remplace espaces multiples par un espace
+		strim := space.ReplaceAllString(Hand_test[JEU_TEST].Hand[2], " ") ///M  Hand[jr]
+		// Retire espaces de début et de fin de chaîne
+		strim = strings.Trim(strim, " ")
+		s := strings.Split(strim, " ")
+
+		for index, st := range s {
+			if index >= 18 {
+				log.Fatal("Nb de cartes incorrect")
+			}
+			exc, atout, color, ind := decode_carte(st)
+			c, err := Find_carte_in_paquet(paquet, exc, atout, color, ind)
+			if err != nil {
+				log.Fatal("err")
+			}
+			AddCarte(client, 2, c) ///M  2  jr
+		}
+	}
+	client.Groupe.Chien = nil
+	// remplace espaces multiples par un espace
+	strim := space.ReplaceAllString(Hand_test[JEU_TEST].Chien, " ")
+	// Retire espaces de début et de fin de chaîne
+	strim = strings.Trim(strim, " ")
+	s := strings.Split(strim, " ")
+	for _, st := range s {
+		exc, atout, color, ind := decode_carte(st)
+		c, err := Find_carte_in_paquet(paquet, exc, atout, color, ind)
+		if err != nil {
+			log.Fatal(err)
+		}
+		Add_carte_Chien(client, c)
+	}
+	client.Groupe.Donneur = Hand_test[JEU_TEST].Donneur
+	client.Groupe.Preneur = Hand_test[JEU_TEST].Preneur
+	//client.Groupe.Enchere = Hand_test[JEU_TEST].Ench
+
+}

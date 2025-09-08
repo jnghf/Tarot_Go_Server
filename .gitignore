@@ -1,0 +1,10 @@
+#
+*.exe
+go.sum
+#Server
+parties
+
+*.test
+
+.vscode
+__debug*
