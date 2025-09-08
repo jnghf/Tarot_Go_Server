@@ -1,7 +1,7 @@
 package carte
 
 import (
-	"Tarot/Server/common"
+	"Tarot_Go_Server/common"
 )
 
 /*

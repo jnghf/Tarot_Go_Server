@@ -1,7 +1,7 @@
 package main
 
 import (
-	"Tarot/Server/server"
+	"Tarot_Go_Server/server"
 	"log"
 	"net/http"
 	_ "net/http/pprof"

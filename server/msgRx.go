@@ -5,8 +5,8 @@ import (
 	"log"
 	"time"
 
-	"Tarot/Server/carte"
-	"Tarot/Server/common"
+	"Tarot_Go_Server/carte"
+	"Tarot_Go_Server/common"
 )
 
 /*

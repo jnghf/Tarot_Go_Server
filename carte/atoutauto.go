@@ -1,6 +1,6 @@
 package carte
 
-import "Tarot/Server/common"
+import "Tarot_Go_Server/common"
 
 /*
 Petit non encore joué

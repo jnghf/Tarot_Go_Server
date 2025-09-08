@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"Tarot/Server/common"
+	"Tarot_Go_Server/common"
 )
 
 type Data_test struct {

@@ -3,7 +3,7 @@ package server
 import (
 	"encoding/json"
 
-	"Tarot/Server/common"
+	"Tarot_Go_Server/common"
 )
 
 type Card struct {

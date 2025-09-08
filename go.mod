@@ -1,4 +1,4 @@
-module Tarot/Server
+module Tarot_Go_Server
 
 go 1.22.2
 
