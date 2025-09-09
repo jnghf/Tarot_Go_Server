@@ -1,0 +1,53 @@
+Clone Projet:
+	git clone git@github.com:TonPseudoGitHub/Tarot_Go_Server.git
+	git clone git@github.com:TonPseudoGitHub/Tarot_Go_Client.git
+	
+Compilation:
+	cd Tarot_Go_Server 
+	go build -o ./Server.exe
+
+	cd ../Tarot_Go_Client  
+	go build -o ./Client.exe
+
+Scripts:
+    Plusieurs scripts peuvent être utilisés pour aider au débuggage:
+
+    clear_port
+        ./clear_port xxxx  :  Tuer le processus associé au port xxxx
+
+    lct4Clients
+        cd Tarot_Go_Server
+        ./Server.exe    : Lancement du Serveur
+
+        cd ../Tarot_Go_Client
+        ./lct4Clients   : Lancement de 4 clients (un groupe de 4 joueurs)
+
+        Dans ce script, définisser l'adresse IP du serveur:  IPSERVER=adresse IP
+        Pour chaque joueur:
+            --title="Titre Fenêtre"
+            -debug= true/false  : mode débug
+            -name=nomdujoueur   : Nom du joueur
+            -auto= Player/Computer  : Humain ou IA
+
+    killbash
+        Tue les pères des processus Client.exe (terminaux)
+        cd Tarot_Go_Client
+        ./killbash
+        
+
+
+
+
+
+
+Beep
+    Pour générer un son lors d'une action invalide,
+    le logiciel client utilise "Beep"
+
+    Installation sur Linux Ubuntu ... :
+
+        sudo apt install Beep
+        sudo modprobe pcspkr
+
+        pour rendre permanent:
+        echo "pcspkr" | sudo tee /etc/modules-load.d/pcspkr.conf

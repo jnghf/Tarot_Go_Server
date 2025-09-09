@@ -1,0 +1,28 @@
+2025/09/01 - Version 1.0
+
+Ce code  est assez basique et mériterait d'être amélioré.
+
+En mode sans IA (4 joueurs humains), le logiciel est fonctionnel.
+
+En mode IA, le code est assez rustre et devrait être revu.
+
+    Suggestions:
+        - Mieux structurer le code
+  
+        - Optimiser les enchères
+            Améliorer le choix de l'enchère par l'IA.
+
+        - Ecart
+            Améliorer le choix de l'écart par l'IA si l'enchère
+            est "Garde".
+  
+        - IA
+            A revoir complètement.
+            Analyse du jeu et choix de la carte à reprendre.
+            ...
+
+Manques:
+    - Annonce de poignées
+    - Gestion du Petit sec
+    - Annonces Chelem
+    - Visualisation levée précédente
