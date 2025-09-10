@@ -15,7 +15,8 @@ const (
 	NIV_CHELEM      = 90
 )
 
-/*  */
+/*
+ */
 func NbAtoutsExc(client *common.Client, hd []common.Carte) (nb int) {
 	nb = 0
 	for _, h := range hd {

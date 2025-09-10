@@ -30,8 +30,6 @@ var string_color = map[int]string{
 	3: "Trèfle",
 }
 
-//var Cjoueurs Joueurs ////D
-
 /*
 Bool To Int8
 */

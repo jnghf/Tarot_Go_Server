@@ -7,8 +7,8 @@ import (
 )
 
 /*
-*		IA du Preneur
- */
+IA du Preneur
+*/
 func IAPreneur(client, cl *common.Client, entame, nPli, jr, iJr int) (cte common.Carte) {
 	carte.AffMemos(cl)
 

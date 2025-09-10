@@ -11,7 +11,6 @@ Recherche de doublon de noms dans un groupe
 */
 func nameInGroupe(groupe *common.Groupe, client *common.Client) bool {
 	for cl, _ := range groupe.Joueurs {
-		//#log.Println("ClNOM: ", cl.Nom)
 		if cl.Nom == client.Nom {
 			msg := buildJsonMsg("action", "nameInGroupe", client.Nom, " ")
 			//#log.Println("NAMEINGROUPE ", msg)
@@ -30,7 +29,6 @@ func nameInGroupe(groupe *common.Groupe, client *common.Client) bool {
 Ajouter un Client à un groupe
 */
 func ajouterClientAuGroupe(client *common.Client) (ajout, quatre bool) {
-	//var wg sync.WaitGroup  //?
 	mutex.Lock()
 	defer mutex.Unlock()
 
@@ -61,6 +59,7 @@ func ajouterClientAuGroupe(client *common.Client) (ajout, quatre bool) {
 		Joueurs:  make(map[*common.Client]bool),
 		Messages: make(chan common.Message),
 	}
+
 	//#log.Printf("Ajouter client %s au groupe %d\n", client.Nom, nouveauGroupe.ID)
 	prochainIDGroupe++
 	nouveauGroupe.Joueurs[client] = true
@@ -80,8 +79,6 @@ func ajouterClientAuGroupe(client *common.Client) (ajout, quatre bool) {
 Gestion des messages au sein d'un groupe
 */
 func gererMessagesGroupe(groupe *common.Groupe) { //?  , wg *sync.WaitGroup) {
-	////#log.Println("GMG")
-	//defer wg.Done() ///?
 
 	for msg := range groupe.Messages {
 		//message := <-groupe.Messages

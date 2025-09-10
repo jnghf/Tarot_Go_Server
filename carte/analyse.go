@@ -4,16 +4,6 @@ import (
 	"Tarot_Go_Server/common"
 )
 
-// func nb_oudlers(jr int) (nb int) {
-// 	nb = 0
-// 	for i := 0; i < 18; i++ {
-// 		if Cjoueurs[jr].hand[i].Exc || (joueurs[jr].hand[i].Atout && (joueurs[jr].hand[i].Ind == 1 || joueurs[jr].hand[i].Ind == 21)) {
-// 			nb++
-// 		}
-// 	}
-// 	return nb
-// }
-
 func atout_exc_roi(c common.Carte) (ecart_poss bool) {
 	if c.Atout || c.Exc || (!c.Atout && c.Ind == 14) {
 		return true

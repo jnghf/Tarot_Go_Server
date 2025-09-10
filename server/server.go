@@ -75,7 +75,7 @@ func HandleWebSocket(w http.ResponseWriter, r *http.Request) {
 			ajout, quatre := ajouterClientAuGroupe(client)
 			if ajout {
 				var msg common.Message
-				for cl, _ := range client.Groupe.Joueurs {
+				for cl := range client.Groupe.Joueurs {
 					////#log.Println("FORC2 ", c.Pos, c.Nom)
 					msg = buildJsonMsg("cnx", "cnxOk", cl.Pos, cl.Nom)
 					client.Groupe.Messages <- msg
@@ -120,7 +120,7 @@ Fonction Principale pour le Lancement du Serveur
 */
 func MainServer() {
 	http.HandleFunc("/ws", HandleWebSocket)
-	//#log.Println("Serveur démarré sur le port 8080")
+	//#log.Println("Serveur démarré sur le port PORT")
 	err := http.ListenAndServe(PORT, nil)
 	if err != nil {
 		log.Fatal("Erreur lors du démarrage du serveur :", err)

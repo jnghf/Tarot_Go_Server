@@ -399,8 +399,8 @@ func MaxCouleurDefense(cl *common.Client, coul int) int {
 			maxCouleur = max
 		}
 		//fmt.Print(cl.Pos, jr, " MAXCOULDEF: ", max, maxCouleur, " - ")
-
 	}
+
 	fmt.Println()
 	return maxCouleur
 }

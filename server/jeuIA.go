@@ -23,53 +23,6 @@ func JeuIA(client *common.Client, cteEnt *common.Carte, pl, entame int, nPli, jr
 	//fmt.Println("JEUIA ", pl, *entame, *jr)
 
 	cl := common.FindClient(client, *jr)
-	//-----------------------------------------
-
-	//cVal := IACartesValides(cl, *entame, *jr)
-	//log.Println("Cartes Valides: ", cVal)
-	//log.Println("MAX ATOUT: ", IAFindMaxAtout(cl))
-	//log.Println("MIN ATOUT: ", IAFindMinAtout(cl))
-
-	//cte := CarteAlea(client, cl, *entame, *jr)
-	//************************************************************************
-	// log.Println(cl.Pos, " Couleur 0: ", IsCouleurPleine(cl.Hand, 0, 5))
-	// log.Println(cl.Pos, " Couleur 1: ", IsCouleurPleine(cl.Hand, 1, 5))
-	// log.Println(cl.Pos, " Couleur 2: ", IsCouleurPleine(cl.Hand, 2, 5))
-	// log.Println(cl.Pos, " Couleur 3: ", IsCouleurPleine(cl.Hand, 3, 5))
-
-	// log.Println(cl.Pos, "LongueCreuse: ", IsLongueCreuse(cl.Hand, 0, 4))
-	// log.Println(cl.Pos, "LongueCreuse: ", IsLongueCreuse(cl.Hand, 1, 4))
-	// log.Println(cl.Pos, "LongueCreuse: ", IsLongueCreuse(cl.Hand, 2, 4))
-	// log.Println(cl.Pos, "LongueCreuse: ", IsLongueCreuse(cl.Hand, 3, 4))
-
-	// log.Println(cl.Pos, " Couleur forte: ", IsCouleurForte(cl.Hand, 0, 5, 2))
-	// log.Println(cl.Pos, " Couleur forte: ", IsCouleurForte(cl.Hand, 1, 5, 2))
-	// log.Println(cl.Pos, " Couleur forte: ", IsCouleurForte(cl.Hand, 2, 5, 2))
-	// log.Println(cl.Pos, " Couleur forte: ", IsCouleurForte(cl.Hand, 3, 5, 2))
-
-	// log.Println(cl.Pos, " NbFaiblesAtouts: ", NbFaiblesAtouts(cl.Hand, 10)) // jusqu'au 11
-
-	// log.Println(cl.Pos, " PoidsCouleur: ", PoidsCouleur(cl.Hand, 0))
-	// log.Println(cl.Pos, " PoidsCouleur: ", PoidsCouleur(cl.Hand, 1))
-	// log.Println(cl.Pos, " PoidsCouleur: ", PoidsCouleur(cl.Hand, 2))
-	// log.Println(cl.Pos, " PoidsCouleur: ", PoidsCouleur(cl.Hand, 3))
-
-	// log.Println(cl.Pos, " FaibleCouleur: ", IsCouleurFaible(cl.Hand, 0))
-	// log.Println(cl.Pos, " FaibleCouleur: ", IsCouleurFaible(cl.Hand, 1))
-	// log.Println(cl.Pos, " FaibleCouleur: ", IsCouleurFaible(cl.Hand, 2))
-	// log.Println(cl.Pos, " FaibleCouleur: ", IsCouleurFaible(cl.Hand, 3))
-
-	// log.Println(cl.Pos, " NbCoulPleines: ", NbCouleursPleines(cl.Hand, 5))
-	// log.Println(cl.Pos, " NbCoulFortes: ", NbCouleursFortes(cl.Hand, 5, 2))
-
-	// log.Println(cl.Pos, " CoulMaitre: ", IsCouleurMaitre(cl, 0, 13))
-	// log.Println(cl.Pos, " CoulMaitre: ", IsCouleurMaitre(cl, 1, 13))
-	// log.Println(cl.Pos, " CoulMaitre: ", IsCouleurMaitre(cl, 2, 12))
-	// log.Println(cl.Pos, " CoulMaitre: ", IsCouleurMaitre(cl, 0, 12))
-	// log.Println(cl.Pos, " CoulMaitre: ", IsCouleurMaitre(cl, 1, 12))
-	// log.Println(cl.Pos, " CoulMaitre: ", IsCouleurMaitre(cl, 3, 12))
-
-	//***********************************************************************
 
 	preneur := common.FindPreneurByName(client, client.Groupe.NomPreneur)
 	if *jr == preneur {
@@ -84,7 +37,6 @@ func JeuIA(client *common.Client, cteEnt *common.Carte, pl, entame int, nPli, jr
 		} ////
 	}
 
-	//-----------------------------------------
 	if cte.Exc {
 		client.Groupe.JoueurExc = *jr //  Memo Joueur fournissant EXC
 	}
@@ -119,6 +71,9 @@ func CarteAlea(cl *common.Client, entame, jr int) (cte common.Carte) {
 	}
 }
 
+/*
+Points d'un Pli
+*/
 func IAPointsPli(cl *common.Client) (pts int) {
 	for _, cte := range cl.Groupe.Pli {
 		if !cte.Exc {
@@ -129,7 +84,8 @@ func IAPointsPli(cl *common.Client) (pts int) {
 }
 
 /*
- */
+Retourne les cartes jouables d'un Joueur
+*/
 func IACartesValides(cl *common.Client, entame, jr int) []common.Carte {
 	var ctesValides []common.Carte
 
@@ -143,7 +99,8 @@ func IACartesValides(cl *common.Client, entame, jr int) []common.Carte {
 }
 
 /*
- */
+Retourne Atout Max du Client
+*/
 func IAFindMaxAtout(cl *common.Client) common.Carte {
 	var cteMax common.Carte
 	max := 0
@@ -162,7 +119,8 @@ func IAFindMaxAtout(cl *common.Client) common.Carte {
 // }
 
 /*
- */
+Retourne Atout Min du Client
+*/
 func IAFindMinAtout(cl *common.Client) common.Carte {
 	var cteMin common.Carte
 	min := 22
@@ -176,7 +134,8 @@ func IAFindMinAtout(cl *common.Client) common.Carte {
 }
 
 /*
- */
+Nb atouts maitres Client
+*/
 func IAAtoutsMaitres(cl *common.Client) int {
 	var atMaitres int
 
@@ -195,7 +154,8 @@ func IAAtoutsMaitres(cl *common.Client) int {
 }
 
 /*
- */
+Nb Atouts Client
+*/
 func NbAtouts(cl *common.Client) int {
 	var nbAtouts int
 
@@ -266,21 +226,22 @@ func IAStartStopChasse(cl *common.Client) {
 }
 
 /*
- */
-func IAAtoutsNonJoues(cl *common.Client) int {
-	var nonJoues int
+A revoir
+*/
+// func IAAtoutsNonJoues(cl *common.Client) int {
+// 	var nonJoues int
 
-	j := cl.Pos
+// 	j := cl.Pos
 
-	for i := range 21 {
-		jn := carte.Next_joueur(j) // autre joueur
-		for n := 0; n < 3; n++ {
-			if cl.Memo[jn].Atout[i] == carte.UNK {
-				nonJoues++
-				break
-			}
-			jn = carte.Next_joueur(jn)
-		}
-	}
-	return nonJoues
-}
+// 	for i := range 21 {
+// 		jn := carte.Next_joueur(j) // autre joueur
+// 		for n := 0; n < 3; n++ {
+// 			if cl.Memo[jn].Atout[i] == carte.UNK {
+// 				nonJoues++
+// 				break
+// 			}
+// 			jn = carte.Next_joueur(jn)
+// 		}
+// 	}
+// 	return nonJoues
+// }

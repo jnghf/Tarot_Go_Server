@@ -7,12 +7,16 @@ import (
 	"math/rand"
 )
 
+/*
+ */
 func meilleur_coup(poss []common.Carte, nb int) (c common.Carte) {
 	// choix alétoire d'un coup possible pour TEST
 	rnd := rand.Intn(nb) //
 	return poss[rnd]     //
 }
 
+/*
+ */
 func Choix_auto(client *common.Client, entame, jr int) (c common.Carte) {
 	// début le 19/02/2022
 	// Etude à poursuivre

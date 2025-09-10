@@ -45,11 +45,7 @@ func jeuCarte(client *common.Client, wg *sync.WaitGroup) {
 	var cteEnt common.Carte
 	var atoutMax int
 
-	//var numPartie = 0
-
 	var msg common.Message
-
-	//defer wg.Done() ////+
 
 	client.Groupe.NumPartie = 0
 	client.Groupe.Donneur = rand.Intn(4)
@@ -75,10 +71,6 @@ func jeuCarte(client *common.Client, wg *sync.WaitGroup) {
 		//#log.Println("APRES CREA ENCHERES : ", client.Groupe.NomPreneur, client.Groupe.Preneur, client.Groupe.Enchere)
 		if client.Groupe.Enchere != "Passe" {
 			client.Groupe.Preneur = common.FindPreneurByName(client, client.Groupe.NomPreneur)
-			//#log.Println("AVANTECART")
-			//carte.AffChien(client) ////M
-			//#log.Println("CHIEN1 : ", client.Groupe.Chien) ////D
-			//carte.AffHands(client) ////M
 
 			AffMainsChienPartie(client, false) // pour Debug Avant Ecart
 
@@ -114,31 +106,26 @@ func jeuCarte(client *common.Client, wg *sync.WaitGroup) {
 				log.Println("GAGNANT ", entame)
 				EnregGagnantPli(pl, entame) // pour debug
 			}
-			//#log.Println("PRENEUR: ", client.Groupe.Preneur) ////
 			//carte.AffChien(client) ////
 			//carte.AffHands(client) ////
+
 			//  Calcul des scores
-			////client.Groupe.Preneur = common.FindPreneurByName(client, client.Groupe.NomPreneur)  //////
-			//#log.Println("Preneur ", client.Groupe.NomPreneur, client.Groupe.Preneur)
 			carte.Marque(client, common.GARDE, client.Groupe.Preneur, client.Groupe.NumPartie, petitAuBout)
 			sendScores(client)
-			//log.Println("PARTIE N°: ", client.Groupe.NumPartie)
 
 			AffPartie(client.Groupe.NumPartie, client.Groupe.Preneur, client.Groupe.Enchere, client.Score) /// pour debug
 
+			client.Groupe.NumPartie++
+
 		}
 
-		client.Groupe.NumPartie++
-
-		carte.Reconst_Plis_Chien(client, &client.Groupe.Paq) ////P  tester avec 18 plis - OK
+		carte.Reconst_Plis_Chien(client, &client.Groupe.Paq)
 		if len(client.Groupe.Paq) != 78 {
 			log.Fatal("ANOMALIE RECONSTRUCTION PAQUET")
 		}
 		carte.Couper_paquet(client.Groupe.Paq)
 
 		client.Groupe.Donneur = carte.Next_joueur(client.Groupe.Donneur)
-
-		SurvAlloc()
 
 	}
 }
@@ -164,6 +151,7 @@ func JeuManu(client *common.Client, cteEnt *common.Carte, pl, entame int, i, jr,
 				*petitAuBout = true
 			}
 			//#log.Println("CARTEFIND: ", cte) ///
+
 			possible, msgError := carte.Choix_possible(client, entame, *jr, cte)
 			if possible {
 				if cte.Exc {
@@ -185,19 +173,13 @@ func JeuManu(client *common.Client, cteEnt *common.Carte, pl, entame int, i, jr,
 				*jr = carte.Next_joueur(*jr)
 				break
 			} else {
-				//#log.Println("JEU IMPPPPOSSSIBLEEEEEEEEEEEEEEE") ////
+				//#log.Println("JEU IMPOSSSIBLE") ////
 				msg := buildJsonMsg("action", "carteNOk", msgError, " ")
 				SafeWriteJSON(cl, msg)
 				break
 			}
 		}
 	}
-	////#log.Println(cte.Atout, cte.Ind, atoutMax)
-
-	//}()  ///M
-	//wg.Wait()   ///M
-	//#log.Println("NEXTJOUEUR: ", *jr) ////
-
 }
 
 /*
@@ -207,6 +189,7 @@ func EcartGardeManu(client *common.Client, clPreneur *common.Client) {
 
 	msg := buildJsonMsg("action", "ecartAsk", " ", " ")
 	//#log.Println("EG: ", msg.Type, string(msg.Payload), " au client ", clPreneur.Nom)
+
 	err := SafeWriteJSON(clPreneur, msg)
 	if err != nil {
 		//#log.Printf("Erreur lors de l'envoi du message au client %s : %v", clPreneur.Nom, err)
@@ -254,11 +237,6 @@ func EcartGarde(client *common.Client) {
 		msg := buildJsonMsg("action", "razEcart", " ", " ") ////
 		clPreneur.Groupe.Messages <- msg                    ////
 	} ////
-
-	//SendDogClient(clPreneur) //
-	// msg := buildJsonMsg("action", "razChien", "", " ")
-	// client.Groupe.Messages <- msg
-	//SendHandClient(clPreneur) //////
 
 }
 
@@ -315,8 +293,6 @@ func creaEncheres(client *common.Client) {
 					}
 				}
 				log.Println("BREAK")
-				//cl.RxEnch = true  ///
-				//cl.OkEnch = false ///
 
 			} else { // Auto : Enchère Computer
 				ench := carte.EncheresComputer(cl)
@@ -374,6 +350,7 @@ func askClient(client *common.Client, jr int) (cl *common.Client) {
 	if err != nil {
 		//#log.Printf("Erreur lors de l'envoi du message au client %s : %v", client.Nom, err)
 	}
+
 	//#log.Printf("Envoi carteask au client %s :", cl.Nom)
 	return cl
 }

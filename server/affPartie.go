@@ -7,7 +7,6 @@ import (
 	"log"
 	"os"
 	"time"
-	//"log"
 )
 
 // struct PliPartie, Partie

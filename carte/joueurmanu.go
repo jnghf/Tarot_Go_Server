@@ -9,6 +9,7 @@ import (
 	"strings"
 )
 
+/*  */
 func coherence_carte(choix string) (ok bool) {
 	var val string
 
@@ -36,9 +37,10 @@ func coherence_carte(choix string) (ok bool) {
 	return false
 }
 
+/*
+ */
 func decode_carte(choix string) (exc, atout bool, color, ind int) {
 	choix = strings.ToUpper(choix)
-	//fmt.Println("CHOIX: ", choix, choix[len(choix)-1:])
 	atcol := choix[len(choix)-1:]
 	ch := choix[0 : len(choix)-1]
 	if choix == "EXC" { // Excuse
@@ -69,6 +71,8 @@ func decode_carte(choix string) (exc, atout bool, color, ind int) {
 	return exc, atout, color, ind
 }
 
+/*
+ */
 func find_carte(client *common.Client, jr int, choix string) (c common.Carte, found bool) {
 	var ind int
 	var exc = false
@@ -76,7 +80,6 @@ func find_carte(client *common.Client, jr int, choix string) (c common.Carte, fo
 	var color int
 
 	exc, atout, color, ind = decode_carte(choix)
-	//fmt.Println(exc, atout, color, ind)
 
 	for _, c := range client.Hand {
 		if exc && c.Exc == exc {
@@ -94,6 +97,8 @@ func find_carte(client *common.Client, jr int, choix string) (c common.Carte, fo
 	return c, false
 }
 
+/*
+ */
 func Choix_Manu(client *common.Client, entame, jr int) (c common.Carte) {
 	var choix string
 	var ok bool
@@ -118,6 +123,5 @@ func Choix_Manu(client *common.Client, entame, jr int) (c common.Carte) {
 		}
 	}
 
-	//fmt.Println("OK ", c)
 	return c
 }

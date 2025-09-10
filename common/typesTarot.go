@@ -69,7 +69,7 @@ type Paquet [78]Carte
 const NB_PARTIESMAX = 1
 const TEST_MAIN = true
 
-const MAXPLIS = 18 // 4 //  par défaut 18
+const MAXPLIS = 18
 
 const (
 	PASSE = iota

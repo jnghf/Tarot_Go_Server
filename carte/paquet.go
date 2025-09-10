@@ -12,19 +12,6 @@ type GenreValue struct {
 }
 
 /*
-Récupération genre et val carte pour envoi au Client
-*/
-// func CardToClient(cte common.Carte) (genre, val int) {
-// 	if cte.Exc {
-// 		return EXCUSE, 0
-// 	} else if cte.Atout {
-// 		return ATOUT, cte.Ind - 1 // paquet 1..21
-// 	} else {
-// 		return cte.Color, cte.Ind - 1 // paquet 1..15
-// 	}
-// }
-
-/*
 Initialisation des cartes du Paquet
 Return Paquet
 */
@@ -176,38 +163,6 @@ func Reconst_Plis_Chien(client *common.Client, paq *common.Paquet) {
 		}
 	}
 }
-
-// // pour test : provisoire
-/*
-Reconstitution du paquet de cartes  *Paquet
-avec les Mains, Plis et le Chien
-*/
-// func Reconst_Hand_Plis_Chien(client *common.Client, paq *common.Paquet) {
-// 	i := 0
-// 	// Mains
-// 	for cl, _ := range client.Groupe.Joueurs {
-// 		for h := range 18 - common.MAXPLIS { //// 18
-// 			paq[i] = cl.Hand[h]
-// 			i++
-// 		}
-// 	}
-// 	// Plis
-// 	for j := range 4 {
-// 		cl := common.FindClient(client, j)
-// 		for _, r := range cl.Plis {
-// 			paq[i] = r
-// 			i++
-// 		}
-// 	}
-// 	// Chien
-// 	for c := range 6 {
-// 		paq[i] = client.Groupe.Chien[c]
-// 		i++
-// 	}
-// }
-
-/*
- */
 
 func Reconst_Chien(client *common.Client, paq *common.Paquet, i int) {
 	for c := range 6 {

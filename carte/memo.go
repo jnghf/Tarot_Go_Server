@@ -46,20 +46,27 @@ func Raz_carte(client *common.Client, jr int, c common.Carte) {
 	RazCarteMemo(client, c)
 }
 
-/*  */
+/*
+ */
 func AddCarte(client *common.Client, jr int, c common.Carte) {
 	client.Hand = append(client.Hand, c)
 
 }
 
+/*
+ */
 func Add_carte_Chien(client *common.Client, c common.Carte) {
 	client.Groupe.Chien = append(client.Groupe.Chien, c)
 }
 
+/*
+ */
 func Add_carte_Chien_index(client *common.Client, paquet common.Paquet, index int) {
 	client.Groupe.Chien = append(client.Groupe.Chien, paquet[index])
 }
 
+/*
+ */
 func Add_3_cartes(client *common.Client, paquet common.Paquet, j int, index int) {
 	for i := 0; i < 3; i++ {
 		AddCarte(client, j, paquet[index+i])
@@ -144,7 +151,6 @@ func CoupMemo(client *common.Client, i, jr int, cte, cteEnt common.Carte, atoutM
 		}
 	}
 
-	//AffMemos(client) ///D
 }
 
 /*

@@ -19,24 +19,14 @@ func traiterCards(client *common.Client, cartes CardsPayload) {
 		//#log.Println("FINECARTDOG ", cartes.Pos, "  ", cartes.Cards)
 		msg := buildJsonMsg("action", "razChien", "", " ")
 		client.Groupe.Messages <- msg
-		//#log.Println("CHIEN11 : ", client.Groupe.Chien)
 		client.Groupe.Chien = CardsFromClient(client, cartes.Cards)
-		//#log.Println("CHIEN2 : ", client.Groupe.Chien)
-		//#log.Println("MAJ DOG")
 
 	case "finEcartHand":
 		//#log.Println("FINECARTHAND ", cartes.Pos, "  ", cartes.Cards)
 
 		client.Hand = CardsFromClient(client, cartes.Cards)
 
-		//carte.AffChien(client) ////
-		//carte.AffHands(client) ////
-		//#log.Println("CHIEN3 : ", client.Hand)
-		//if client.Auto {  ///M
 		carte.MajMemosPreneur(client)
-		//carte.AffMemos(client) ///
-		//}  ///M
-		//#log.Println("MAJ HAND")
 	default:
 		//#log.Println("TRAITERCARTE - INCONNU")
 	}
@@ -65,15 +55,9 @@ func traiterAction(client *common.Client, action ActionPayload) {
 	//log.Printf("TraiterMessage - Action type: %s %v\n", action.ActionType, client)
 	switch action.ActionType {
 	case "cnx": //// ???????
-		//#log.Println("CONNEXION ", string(action.Arg1), string(action.Arg2)) ////
-		// Maj Nom si doublon precedemment
-		//playerName := string(action.Arg1)
-		//client.Nom = playerName
-		// client.Pos =  ////////////
 
 		ajout, _ := ajouterClientAuGroupe(client)
 
-		////???
 		if ajout {
 			//#log.Println("CONNEXIONIF ", string(action.Arg1)) ////
 			//#log.Println("AUTOMANU", string(action.Arg2))
@@ -91,10 +75,9 @@ func traiterAction(client *common.Client, action ActionPayload) {
 	case "message": // pour essai - 	appui sur Quitter
 		//#log.Printf("CLIENT: %s - MESSAGE: %s\n", client.Nom, action.Arg1) ////
 		msg := buildJsonMsg("cdeGroupe", "test1", "qtest", " ")
-		//#log.Println("TRAITERACTION MESSAGE SENDGROUPE: ", msg) ////
 		client.Groupe.Messages <- msg
 	case "choixEnchere":
-		log.Println("CHOIXENCHERE ", action.Arg1)
+		//log.Println("CHOIXENCHERE ", action.Arg1)
 		choix := action.Arg1
 		time.Sleep(1 * time.Second) ///
 		if choix != "Passe" {
@@ -102,7 +85,7 @@ func traiterAction(client *common.Client, action ActionPayload) {
 			client.Groupe.Enchere = choix
 		}
 		msg := buildJsonMsg("action", "ackEnchere", choix, client.Nom)
-		log.Println("TRAITERACTION SEND GROUP: ", msg)
+		//log.Println("TRAITERACTION SEND GROUP: ", msg)
 		client.Groupe.Messages <- msg
 
 		client.OkEnch = true

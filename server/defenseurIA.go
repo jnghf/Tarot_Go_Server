@@ -93,9 +93,8 @@ func joueurApresPreneur(preneur, entame, joueur int) bool {
 }
 
 /*
-	Jeu (non entame des Défenseurs)
+Jeu (non entame des Défenseurs)
 */
-
 func IAJeuDefenseur(client, cl *common.Client, entame, jr, iJr int) (cte common.Carte) {
 	// total, forts, faibles, petit, excuse, score :=
 	total, _, _, petit, excuse, _ := AtoutsAnalyse(cl.Hand)
